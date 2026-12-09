@@ -1,0 +1,269 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 0;
+    color: #222;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000015;
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* Upload */
+
+.drop-area {
+    border: 2px dashed #999;
+    border-radius: 10px;
+    padding: 50px 20px;
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: center;
+}
+
+.drop-area.active {
+    border-color: #007bff;
+    background: #eaf3ff;
+}
+
+.drop-area p {
+    color: #666;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+/* Lista de arquivos */
+
+#file-list {
+    margin-top: 20px;
+}
+
+.file {
+    background: #f1f1f1;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.remove-file {
+    border: none;
+    background: none;
+    color: #d32f2f;
+    cursor: pointer;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Botões */
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+#send-button,
+#clear-filter {
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#send-button {
+    background: #007bff;
+    color: white;
+}
+
+#send-button:hover:not(:disabled) {
+    background: #0056b3;
+}
+
+#send-button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Resultados */
+
+#table-section {
+    display: none;
+    margin-top: 40px;
+}
+
+.results-header {
+    margin-bottom: 20px;
+}
+
+.results-header h2 {
+    margin-bottom: 8px;
+}
+
+.results-header p {
+    color: #666;
+    font-size: 13px;
+}
+
+/* Filtros */
+
+.filter-section {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 18px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-field label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #555;
+}
+
+.filter-field input,
+.filter-field select {
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 13px;
+    background: white;
+}
+
+.search-field {
+    flex: 1;
+}
+
+.search-field input {
+    width: 100%;
+}
+
+#clear-filter {
+    height: 40px;
+    background: #e5e7eb;
+    color: #333;
+    white-space: nowrap;
+}
+
+#clear-filter:hover {
+    background: #d1d5db;
+}
+
+/* Tabela */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    font-size: 13px;
+    vertical-align: top;
+}
+
+th {
+    background: #007bff;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f8f8f8;
+}
+
+.success {
+    color: #16803c;
+    font-weight: bold;
+}
+
+.error {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.empty-message {
+    text-align: center;
+    color: #777;
+    padding: 25px;
+}
+
+/* Responsividade */
+
+@media (max-width: 650px) {
+    .container {
+        padding: 20px;
+    }
+
+    .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-field input,
+    .filter-field select {
+        width: 100%;
+    }
+
+    #clear-filter {
+        width: 100%;
+    }
+
+    .file {
+        align-items: flex-start;
+    }
+}
