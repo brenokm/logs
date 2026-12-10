@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analisador de Logs</title>
+
+    <link rel="stylesheet" href="/app/prontend/style.css">
+    <script src="" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Analisador de Logs</h1>
+        <p class="subtitle">Envie e analise seus arquivos de log.</p>
+
+        <!-- Upload -->
+
+        <section class="upload-section">
+
+            <div class="drop-area" id="drop-area">
+
+                <h3>Arraste seus arquivos aqui</h3>
+                <p>ou clique para selecionar</p>
+
+                <input
+                    type="file"
+                    id="file-input"
+                    accept=".txt,.log"
+                    multiple
+                >
+
+            </div>
+
+            <div id="file-list"></div>
+
+            <div class="actions">
+
+                <button id="send-button" disabled>
+                    Enviar para análise
+                </button>
+
+            </div>
+
+            <p id="message"></p>
+
+        </section>
+
+        <!-- Resultados -->
+
+        <section id="table-section">
+
+            <div class="results-header">
+
+                <h2>Resultados da análise</h2>
+
+                <p id="result-count">0 registros encontrados</p>
+
+            </div>
+
+            <!-- Filtros -->
+
+            <div class="filter-section">
+
+                <div class="filter-field">
+
+                    <label for="filter-type">Pesquisar por</label>
+
+                    <select id="filter-type">
+
+                        <option value="todos">Todos os campos</option>
+                        <option value="nome">Nome</option>
+                        <option value="data">Data</option>
+                        <option value="cpf">CPF</option>
+                        <option value="cnpj">CNPJ</option>
+                        <option value="categoria">Categoria</option>
+                        <option value="operacao">Operação</option>
+                        <option value="origem">Origem</option>
+                        <option value="situacao">Situação</option>
+                        <option value="arquivo">Arquivo</option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-field search-field">
+
+                    <label for="filter-input">Termo de pesquisa</label>
+
+                    <input
+                        type="text"
+                        id="filter-input"
+                        placeholder="Digite o que deseja procurar..."
+                    >
+
+                </div>
+
+                <button id="clear-filter" type="button">
+                    Limpar filtro
+                </button>
+
+            </div>
+
+            <!-- Tabela -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>CNPJ</th>
+                            <th>Categoria</th>
+                            <th>Operação</th>
+                            <th>Origem</th>
+                            <th>Detalhes</th>
+                            <th>Situação</th>
+                            <th>Arquivo</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="table-body"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
